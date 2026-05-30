@@ -1,13 +1,18 @@
 # walgit-skills
 
 Agent skills for [**walgit**](https://github.com/Neo-Gar/walgit) — decentralized
-Git on Sui + Walrus with a built-in **repository memory** (MemWal reasoning
+Git on Sui + Walrus with an optional **repository memory** (MemWal reasoning
 traces).
 
-These skills teach AI coding agents (Claude Code, Cursor, Windsurf, …) what
-walgit is, how to create and manage decentralized repositories, and — most
-importantly — how to **use the repository memory**: recall *why* past changes
-were made before building, and record a concise decision when finishing.
+Two composable skills for AI coding agents (Claude Code, Cursor, Windsurf, …):
+
+- **`walgit`** — use walgit as a drop-in replacement for git: create, clone,
+  push, manage access, forks, and PRs on a decentralized backend.
+- **`repo-memory`** — the upgrade on top: recall *why* past changes were made
+  before building, and record a concise decision when finishing. Use it when a
+  repo has walgit traces enabled.
+
+Install one or both. `repo-memory` builds on `walgit`.
 
 ## Install
 
@@ -24,7 +29,17 @@ This installs the skills into your agent's skills directory (e.g.
 
 | Skill | What it does |
 |---|---|
-| [`walgit`](skills/walgit/SKILL.md) | Use walgit and its repository memory: recall before building, record a real "why" when asked, plus everyday create/clone/push/access/PR commands. |
+| [`walgit`](skills/walgit/SKILL.md) | walgit as a drop-in git replacement: create / clone / push / access / forks / PRs on a decentralized backend. |
+| [`repo-memory`](skills/repo-memory/SKILL.md) | The memory upgrade: `walgit trace recall` before building and `walgit trace set --decision` when finishing. Builds on `walgit`. |
+
+Running `bunx skills add Neo-Gar/walgit-skills` lets you pick (multi-select) which
+skills to install, or target one directly:
+
+```bash
+bunx skills add Neo-Gar/walgit-skills --skill '*'           # both skills
+bunx skills add Neo-Gar/walgit-skills --skill walgit        # just the git replacement
+bunx skills add Neo-Gar/walgit-skills@repo-memory           # just the memory layer
+```
 
 ## What is the repository memory?
 

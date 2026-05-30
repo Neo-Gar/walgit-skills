@@ -4,8 +4,8 @@
   "groupings": [
     {
       "title": "WalGit",
-      "description": "Decentralized Git on Sui + Walrus, with a built-in repository memory.",
-      "skills": ["walgit"]
+      "description": "Decentralized Git on Sui + Walrus, with an optional repository memory.",
+      "skills": ["walgit", "repo-memory"]
     }
   ]
 }
