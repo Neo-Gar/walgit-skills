@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "WalGit",
+      "description": "Decentralized Git on Sui + Walrus, with a built-in repository memory.",
+      "skills": ["walgit"]
+    }
+  ]
+}
